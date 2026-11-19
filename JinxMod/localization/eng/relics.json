@@ -1,0 +1,11 @@
+{
+  "JINXMOD-TRUSTY_GUNS.title": "Trusty Guns",
+  "JINXMOD-TRUSTY_GUNS.description": "At the start of each combat, equip the gun you finished the last one with. Starts with Pow-Pow.",
+  "JINXMOD-TRUSTY_GUNS.flavor": "Never leaves home without them.",
+  "JINXMOD-JINX_BANDAGE.title": "Patch Job",
+  "JINXMOD-JINX_BANDAGE.description": "Heal 4 HP at the end of combat.",
+  "JINXMOD-JINX_BANDAGE.flavor": "Mostly tape. Mostly.",
+  "JINXMOD-JINX_SCOPE.title": "Wonky Scope",
+  "JINXMOD-JINX_SCOPE.description": "At the start of each combat, gain 8 Vigor.",
+  "JINXMOD-JINX_SCOPE.flavor": "Crooked, but it makes things go boom."
+}
