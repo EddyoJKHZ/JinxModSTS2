@@ -41,3 +41,18 @@ public class JinxMaximumChaos() : JinxModCard(2, CardType.Power, CardRarity.Rare
         DynamicVars["MaximumChaosPower"].UpgradeValueBy(2m);
     }
 }
+
+public class JinxGunJuggler() : JinxModCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        await PowerCmd.Apply<GunJugglerPower>(choiceContext, Owner.Creature, DynamicVars.Energy.BaseValue, Owner.Creature, this);
+    }
+
+    protected override void OnUpgrade()
+    {
+        EnergyCost.UpgradeBy(-1);
+    }
+}

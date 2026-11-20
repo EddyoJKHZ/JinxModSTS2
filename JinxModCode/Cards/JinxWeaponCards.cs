@@ -39,6 +39,21 @@ public static class Weapons
             await PowerCmd.Apply<VigorPower>(choiceContext, me, chaos.Amount, me, source);
         }
 
+        // Gun Juggler: energy on the first swap each turn.
+        var juggler = me.GetPower<GunJugglerPower>();
+        if (juggler != null && !juggler.UsedThisTurn)
+        {
+            juggler.UsedThisTurn = true;
+            await PlayerCmd.GainEnergy(juggler.Amount, me.Player!);
+        }
+
+        // Rocket Factory: a Mini Rocket whenever you swap to Fishbones.
+        var factory = me.GetPower<RocketFactoryPower>();
+        if (factory != null && me.HasPower<FishbonesPower>())
+        {
+            await JinxMiniRocket.CreateInHand(me.Player!, (int)factory.Amount, source.CombatState!);
+        }
+
         // Swap Roulette: a random effect on every swap.
         var roulette = me.GetPower<SwapRoulettePower>();
         if (roulette != null)
@@ -258,5 +273,87 @@ public class JinxWeaponCheck() : JinxModCard(0, CardType.Skill, CardRarity.Commo
     {
         DynamicVars.Block.UpgradeValueBy(2m);
         DynamicVars["VigorPower"].UpgradeValueBy(2m);
+    }
+}
+
+// Fire the gun you're holding, swap, then fire the other one.
+public class JinxBothBarrels() : JinxModCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new DamageVar(3m, ValueProp.Move),
+        new RepeatVar(3),
+        new DamageVar("FishbonesDamage", 10m, ValueProp.Move)
+    ];
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
+
+        bool startedOnFishbones = Owner.Creature.HasPower<FishbonesPower>();
+
+        if (startedOnFishbones) await FireFishbones(choiceContext, cardPlay);
+        else await FirePowPow(choiceContext, cardPlay);
+
+        await Weapons.Swap(choiceContext, Owner.Creature, this);
+
+        if (startedOnFishbones) await FirePowPow(choiceContext, cardPlay);
+        else await FireFishbones(choiceContext, cardPlay);
+    }
+
+    private async Task FirePowPow(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        for (int i = 0; i < DynamicVars.Repeat.IntValue; i++)
+        {
+            await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target!).Execute(choiceContext);
+        }
+    }
+
+    private async Task FireFishbones(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        await DamageCmd.Attack(DynamicVars["FishbonesDamage"].BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target!).Execute(choiceContext);
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Repeat.UpgradeValueBy(1m);
+        DynamicVars["FishbonesDamage"].UpgradeValueBy(3m);
+    }
+}
+
+// Zapper hit. Applies Weak; if the enemy was already Weak, applies Vulnerable too.
+public class JinxChainZap() : JinxModCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new DamageVar(6m, ValueProp.Move),
+        new PowerVar<WeakPower>(1m),
+        new PowerVar<VulnerablePower>(2m)
+    ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<WeakPower>(), HoverTipFactory.FromPower<VulnerablePower>()];
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
+        var target = cardPlay.Target;
+        bool wasWeak = target.HasPower<WeakPower>();
+
+        JinxMod.JinxModCode.Patches.JinxWeaponLook.SetZapper(Owner.Creature);
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(target).Execute(choiceContext);
+        JinxMod.JinxModCode.Patches.JinxWeaponLook.ClearZapperAfter(Owner.Creature, 0.15f);
+
+        await PowerCmd.Apply<WeakPower>(choiceContext, target, DynamicVars.Weak.BaseValue, Owner.Creature, this);
+        if (wasWeak)
+        {
+            await PowerCmd.Apply<VulnerablePower>(choiceContext, target, DynamicVars["VulnerablePower"].BaseValue, Owner.Creature, this);
+        }
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(2m);
+        DynamicVars["VulnerablePower"].UpgradeValueBy(1m);
     }
 }

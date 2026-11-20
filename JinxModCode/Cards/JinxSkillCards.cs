@@ -58,3 +58,19 @@ public class JinxReload() : JinxModCard(1, CardType.Skill, CardRarity.Common, Ta
         DynamicVars.Block.UpgradeValueBy(3m);
     }
 }
+
+public class JinxSpareParts() : JinxModCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        await Weapons.Swap(choiceContext, Owner.Creature, this);
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Cards.UpgradeValueBy(1m);
+    }
+}

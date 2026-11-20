@@ -19,5 +19,20 @@
   "JINXMOD-SWAP_ROULETTE_POWER.smartDescription": "Whenever you swap guns, a random effect happens: damage to a random enemy, Block, cards drawn, or Vigor. A bigger amount makes the effects stronger.",
   "JINXMOD-LOOSE_CANNON_POWER.title": "Loose Cannon",
   "JINXMOD-LOOSE_CANNON_POWER.description": "At the start of your turn, deal damage equal to this power's amount to a random enemy.",
-  "JINXMOD-LOOSE_CANNON_POWER.smartDescription": "At the start of your turn, deal {Amount} damage to a random enemy."
+  "JINXMOD-LOOSE_CANNON_POWER.smartDescription": "At the start of your turn, deal {Amount} damage to a random enemy.",
+  "JINXMOD-GUN_JUGGLER_POWER.title": "Gun Juggler",
+  "JINXMOD-GUN_JUGGLER_POWER.description": "The first time you swap guns each turn, gain {energyPrefix:energyIcons(1)}.",
+  "JINXMOD-GUN_JUGGLER_POWER.smartDescription": "The first time you swap guns each turn, gain {energyPrefix:energyIcons(1)}.",
+  "JINXMOD-ROCKET_FACTORY_POWER.title": "Rocket Factory",
+  "JINXMOD-ROCKET_FACTORY_POWER.description": "Whenever you swap to Fishbones, add Mini Rockets to your hand equal to this power's amount.",
+  "JINXMOD-ROCKET_FACTORY_POWER.smartDescription": "Whenever you swap to Fishbones, add {Amount} Mini Rockets to your hand.",
+  "JINXMOD-RECOIL_BOOST_POWER.title": "Recoil Boost",
+  "JINXMOD-RECOIL_BOOST_POWER.description": "Whenever you play an Attack while holding Fishbones, gain Block equal to this power's amount.",
+  "JINXMOD-RECOIL_BOOST_POWER.smartDescription": "Whenever you play an Attack while holding Fishbones, gain {Amount} Block.",
+  "JINXMOD-HOT_BARREL_POWER.title": "Hot Barrel",
+  "JINXMOD-HOT_BARREL_POWER.description": "Whenever you play an Attack while holding Pow-Pow, gain Vigor equal to this power's amount.",
+  "JINXMOD-HOT_BARREL_POWER.smartDescription": "Whenever you play an Attack while holding Pow-Pow, gain {Amount} Vigor.",
+  "JINXMOD-RICOCHET_POWER.title": "Ricochet",
+  "JINXMOD-RICOCHET_POWER.description": "Whenever you play an Attack, deal damage equal to this power's amount to a random enemy.",
+  "JINXMOD-RICOCHET_POWER.smartDescription": "Whenever you play an Attack, deal {Amount} damage to a random enemy."
 }
