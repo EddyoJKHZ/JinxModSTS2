@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using JinxMod.JinxModCode.Relics;
 
 namespace JinxMod.JinxModCode.Cards;
 
@@ -46,6 +47,12 @@ public static class Weapons
             juggler.UsedThisTurn = true;
             await PlayerCmd.GainEnergy(juggler.Amount, me.Player!);
         }
+
+        // Relics that care about swapping.
+        var tape = me.Player!.GetRelic<DuctTape>();
+        if (tape != null) await tape.OnSwap();
+        var detonator = me.Player!.GetRelic<HairTriggerDetonator>();
+        if (detonator != null) await detonator.OnSwap(source.CombatState!);
 
         // Rocket Factory: a Mini Rocket whenever you swap to Fishbones.
         var factory = me.GetPower<RocketFactoryPower>();

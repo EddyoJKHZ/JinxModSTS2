@@ -7,5 +7,17 @@
   "JINXMOD-JINX_BANDAGE.flavor": "Mostly tape. Mostly.",
   "JINXMOD-JINX_SCOPE.title": "Wonky Scope",
   "JINXMOD-JINX_SCOPE.description": "At the start of each combat, gain 8 Vigor.",
-  "JINXMOD-JINX_SCOPE.flavor": "Crooked, but it makes things go boom."
+  "JINXMOD-JINX_SCOPE.flavor": "Crooked, but it makes things go boom.",
+  "JINXMOD-FLAME_CHOMPERS.title": "Flame Chompers",
+  "JINXMOD-FLAME_CHOMPERS.description": "At the start of each combat, deal 5 damage to ALL enemies.",
+  "JINXMOD-FLAME_CHOMPERS.flavor": "They bite back.",
+  "JINXMOD-DUCT_TAPE.title": "Duct Tape",
+  "JINXMOD-DUCT_TAPE.description": "The first time you swap guns each combat, gain 6 Block.",
+  "JINXMOD-DUCT_TAPE.flavor": "Holds everything together. Mostly.",
+  "JINXMOD-SCRAP_MAGNET.title": "Scrap Magnet",
+  "JINXMOD-SCRAP_MAGNET.description": "At the start of each combat, add a [gold]Mini Rocket[/gold] to your hand.",
+  "JINXMOD-SCRAP_MAGNET.flavor": "Everything is a weapon if you're brave enough.",
+  "JINXMOD-HAIR_TRIGGER_DETONATOR.title": "Hair-Trigger Detonator",
+  "JINXMOD-HAIR_TRIGGER_DETONATOR.description": "Every 3rd time you swap guns each combat, deal 10 damage to ALL enemies.",
+  "JINXMOD-HAIR_TRIGGER_DETONATOR.flavor": "Don't look at it funny."
 }

@@ -65,3 +65,46 @@ public class JinxRocketFuel : JinxModPotion
         await PowerCmd.Apply<FishbonesPower>(choiceContext, target, 1m, target, null);
     }
 }
+
+// Common: equip Pow-Pow and draw (the mirror of Rocket Fuel).
+public class JinxPowPowOil : JinxModPotion
+{
+    public override PotionRarity Rarity => PotionRarity.Common;
+    public override PotionUsage Usage => PotionUsage.CombatOnly;
+    public override TargetType TargetType => TargetType.AnyPlayer;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+
+    protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
+    {
+        PotionModel.AssertValidForTargetedPotion(target);
+        if (target.HasPower<FishbonesPower>())
+        {
+            await PowerCmd.Remove<FishbonesPower>(target);
+        }
+        if (!target.HasPower<PowPowPower>())
+        {
+            await PowerCmd.Apply<PowPowPower>(choiceContext, target, 1m, target, null);
+        }
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, target.Player!);
+    }
+}
+
+// Uncommon: energy and Vigor.
+public class JinxOverclockSoda : JinxModPotion
+{
+    public override PotionRarity Rarity => PotionRarity.Uncommon;
+    public override PotionUsage Usage => PotionUsage.CombatOnly;
+    public override TargetType TargetType => TargetType.AnyPlayer;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(2), new PowerVar<VigorPower>(4m)];
+
+    public override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
+
+    protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
+    {
+        PotionModel.AssertValidForTargetedPotion(target);
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, target.Player!);
+        await PowerCmd.Apply<VigorPower>(choiceContext, target, DynamicVars["VigorPower"].BaseValue, target, null);
+    }
+}
