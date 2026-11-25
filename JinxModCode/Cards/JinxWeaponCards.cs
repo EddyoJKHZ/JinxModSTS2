@@ -163,6 +163,9 @@ public class JinxSuperMegaDeathRocket() : JinxModCard(3, CardType.Attack, CardRa
         DynamicVars.Damage.UpgradeValueBy(6m);
         DynamicVars["Splash"].UpgradeValueBy(2m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<FishbonesPower>()];
 }
 
 // Pow-Pow: gain Strength. Fishbones: gain Vigor. Exhausts.
@@ -177,10 +180,7 @@ public class JinxRevEngine() : JinxModCard(1, CardType.Skill, CardRarity.Uncommo
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        HoverTipFactory.FromPower<StrengthPower>(),
-        HoverTipFactory.FromPower<VigorPower>()
-    ];
+        [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>(), HoverTipFactory.FromPower<VigorPower>(), HoverTipFactory.FromPower<StrengthPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -246,6 +246,9 @@ public class JinxHailOfBullets() : JinxModCard(3, CardType.Attack, CardRarity.Ra
     {
         DynamicVars.Repeat.UpgradeValueBy(1m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<PowPowPower>()];
 }
 
 // Draw. Pow-Pow: gain Block. Fishbones: gain Vigor.
@@ -260,7 +263,8 @@ public class JinxWeaponCheck() : JinxModCard(0, CardType.Skill, CardRarity.Commo
         new PowerVar<VigorPower>(3m)
     ];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

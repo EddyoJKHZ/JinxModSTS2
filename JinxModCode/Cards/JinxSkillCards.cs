@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.HoverTips;
 
 namespace JinxMod.JinxModCode.Cards;
 
@@ -23,6 +24,8 @@ public class JinxDefend() : JinxModCard(1, CardType.Skill, CardRarity.Basic, Tar
     {
         DynamicVars.Block.UpgradeValueBy(3m);
     }
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.Static(StaticHoverTip.Block)];
 }
 public class JinxDuckAndCover() : JinxModCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
@@ -39,6 +42,8 @@ public class JinxDuckAndCover() : JinxModCard(1, CardType.Skill, CardRarity.Comm
     {
         DynamicVars.Block.UpgradeValueBy(3m);
     }
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.Static(StaticHoverTip.Block)];
 }
 
 public class JinxReload() : JinxModCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
@@ -57,6 +62,9 @@ public class JinxReload() : JinxModCard(1, CardType.Skill, CardRarity.Common, Ta
     {
         DynamicVars.Block.UpgradeValueBy(3m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.Static(StaticHoverTip.Block)];
 }
 
 public class JinxSpareParts() : JinxModCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)

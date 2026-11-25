@@ -31,6 +31,9 @@ public class JinxRocketJump() : JinxModCard(1, CardType.Skill, CardRarity.Common
     {
         DynamicVars.Block.UpgradeValueBy(3m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<FishbonesPower>()];
 }
 
 // Bonus damage against Weak or Vulnerable enemies.

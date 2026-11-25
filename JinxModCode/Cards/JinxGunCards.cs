@@ -7,6 +7,8 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.HoverTips;
+
 
 namespace JinxMod.JinxModCode.Cards;
 
@@ -60,6 +62,9 @@ public abstract class JinxGunCard(
         DynamicVars["FishbonesDamage"].UpgradeValueBy(upFishbones);
         DynamicVars["FishbonesSplash"].UpgradeValueBy(upSplash);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
 }
 
 // Starter (Strike tag so base-game Strike effects work on it): 3x2 vs 6, upgrades to 3x3 vs 9.

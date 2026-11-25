@@ -23,13 +23,17 @@ public class JinxRecoilBoost() : JinxModCard(1, CardType.Power, CardRarity.Uncom
     {
         DynamicVars["RecoilBoostPower"].UpgradeValueBy(2m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<FishbonesPower>()];
 }
 
 public class JinxHotBarrel() : JinxModCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<HotBarrelPower>(2m)];
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<VigorPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

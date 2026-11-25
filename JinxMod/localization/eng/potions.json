@@ -1,12 +1,12 @@
 {
   "JINXMOD-JINX_FIZZY_POP.title": "Fizzy Pop",
-  "JINXMOD-JINX_FIZZY_POP.description": "Gain 12 Block.",
+  "JINXMOD-JINX_FIZZY_POP.description": "Gain 12 [gold]Block[/gold].",
   "JINXMOD-JINX_SPARK_BREW.title": "Spark Brew",
-  "JINXMOD-JINX_SPARK_BREW.description": "Gain 10 Vigor.",
+  "JINXMOD-JINX_SPARK_BREW.description": "Gain 10 [gold]Vigor[/gold].",
   "JINXMOD-JINX_ROCKET_FUEL.title": "Rocket Fuel",
-  "JINXMOD-JINX_ROCKET_FUEL.description": "Equip Fishbones.",
+  "JINXMOD-JINX_ROCKET_FUEL.description": "Equip [gold]Fishbones[/gold].",
   "JINXMOD-JINX_POW_POW_OIL.title": "Pow-Pow Oil",
   "JINXMOD-JINX_POW_POW_OIL.description": "Equip [gold]Pow-Pow[/gold]. Draw {Cards:diff()} cards.",
   "JINXMOD-JINX_OVERCLOCK_SODA.title": "Overclock Soda",
-  "JINXMOD-JINX_OVERCLOCK_SODA.description": "Gain {Energy:energyIcons()}. Gain {VigorPower:diff()} Vigor."
+  "JINXMOD-JINX_OVERCLOCK_SODA.description": "Gain {Energy:energyIcons()}. Gain {VigorPower:diff()} [gold]Vigor[/gold]."
 }

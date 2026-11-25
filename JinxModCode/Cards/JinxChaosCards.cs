@@ -3,6 +3,8 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace JinxMod.JinxModCode.Cards;
 
@@ -31,6 +33,9 @@ public class JinxSwapRoulette() : JinxModCard(1, CardType.Power, CardRarity.Unco
         DynamicVars["RouletteCards"].UpgradeValueBy(SwapRoulettePower.CardsFor(2) - SwapRoulettePower.CardsFor(1));
         DynamicVars["RouletteVigor"].UpgradeValueBy(SwapRoulettePower.VigorFor(2) - SwapRoulettePower.VigorFor(1));
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<VigorPower>()];
 }
 
 // At the start of your turn, deal damage to a random enemy (not affected by Strength or Vigor).

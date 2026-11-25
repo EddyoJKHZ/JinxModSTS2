@@ -2,7 +2,8 @@
 Run from the project root (the folder that contains JinxMod and JinxModCode)."""
 import json, re, sys, pathlib
 
-root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+root = pathlib.Path(_args[0] if _args else ".")
 loc_dir = root / "JinxMod" / "localization" / "eng"
 code_dir = root / "JinxModCode"
 
@@ -66,18 +67,19 @@ if "--fix-gold" in sys.argv:
         raw = p.read_bytes()
         bom = raw.startswith(b"\xef\xbb\xbf")
         text = raw.decode("utf-8-sig")
-        nl = "\r\n" if "\r\n" in text else "\n"
         out = []
-        for line in text.split(nl):
-            m = line_re.match(line)
+        for line in text.splitlines(keepends=True):
+            body = line.rstrip("\r\n")
+            ending = line[len(body):]
+            m = line_re.match(body)
             if m:
                 value = json.loads(m.group(2))
                 fixed = gold_fix(value)
                 if fixed != value:
                     changed += 1
-                    line = m.group(1) + json.dumps(fixed, ensure_ascii=False) + m.group(3)
-            out.append(line)
-        data = nl.join(out).encode("utf-8")
+                    body = m.group(1) + json.dumps(fixed, ensure_ascii=False) + m.group(3)
+            out.append(body + ending)
+        data = "".join(out).encode("utf-8")
         p.write_bytes((b"\xef\xbb\xbf" if bom else b"") + data)
         json.loads(data.decode("utf-8"))          # make sure the file is still valid JSON
     print(f"Updated {changed} descriptions. Check the changes with: git diff")
