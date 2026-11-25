@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace JinxMod.JinxModCode.Powers;
@@ -21,4 +22,7 @@ public class GetExcitedPower : JinxModPower
             await PowerCmd.Apply<VigorPower>(new ThrowingPlayerChoiceContext(), Owner, Amount * 4, Owner, null);
         }
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<VigorPower>(), HoverTipFactory.FromPower<StrengthPower>()];
 }

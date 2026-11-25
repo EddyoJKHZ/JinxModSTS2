@@ -34,6 +34,9 @@ public class TrustyGuns : JinxModRelic
             }
         }
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<PowPowPower>()];
 }
 
 // Common: heal after combat (same pattern as Burning Blood).

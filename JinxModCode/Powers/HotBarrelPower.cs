@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace JinxMod.JinxModCode.Powers;
@@ -20,4 +21,7 @@ public class HotBarrelPower : JinxModPower
         Flash();
         await PowerCmd.Apply<VigorPower>(choiceContext, Owner, Amount, Owner, null);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<VigorPower>()];
 }

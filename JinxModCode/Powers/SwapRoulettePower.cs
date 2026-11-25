@@ -4,8 +4,9 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace JinxMod.JinxModCode.Powers;
 
@@ -50,4 +51,7 @@ public class SwapRoulettePower : JinxModPower
             await PowerCmd.Apply<VigorPower>(choiceContext, Owner, VigorFor(Amount), Owner, null);
         }
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<VigorPower>()];
 }

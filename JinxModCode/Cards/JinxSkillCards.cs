@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.HoverTips;
+using JinxMod.JinxModCode.Powers;
 
 namespace JinxMod.JinxModCode.Cards;
 
@@ -81,4 +82,7 @@ public class JinxSpareParts() : JinxModCard(1, CardType.Skill, CardRarity.Common
     {
         DynamicVars.Cards.UpgradeValueBy(1m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
 }

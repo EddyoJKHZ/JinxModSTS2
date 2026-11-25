@@ -64,6 +64,9 @@ public class JinxRocketFuel : JinxModPotion
         }
         await PowerCmd.Apply<FishbonesPower>(choiceContext, target, 1m, target, null);
     }
+
+    public override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<FishbonesPower>()];
 }
 
 // Common: equip Pow-Pow and draw (the mirror of Rocket Fuel).
@@ -88,6 +91,9 @@ public class JinxPowPowOil : JinxModPotion
         }
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, target.Player!);
     }
+
+    public override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<PowPowPower>()];
 }
 
 // Uncommon: energy and Vigor.

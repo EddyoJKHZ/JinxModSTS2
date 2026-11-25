@@ -128,6 +128,9 @@ public class JinxScatterShot() : JinxModCard(1, CardType.Attack, CardRarity.Comm
         DynamicVars.Repeat.UpgradeValueBy(1m);
         DynamicVars["FishbonesDamage"].UpgradeValueBy(1m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
 }
 
 // Fishbones only.
@@ -218,6 +221,9 @@ public class JinxQuickDraw() : JinxModCard(1, CardType.Attack, CardRarity.Common
     {
         DynamicVars.Damage.UpgradeValueBy(3m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
 }
 
 // Swaps to Pow-Pow if you're on Fishbones, then fires (the first shot is its own attack so Vigor is spent on it alone).
@@ -264,7 +270,7 @@ public class JinxWeaponCheck() : JinxModCard(0, CardType.Skill, CardRarity.Commo
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
+        [HoverTipFactory.Static(StaticHoverTip.Block), HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>(), HoverTipFactory.FromPower<VigorPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -330,6 +336,9 @@ public class JinxBothBarrels() : JinxModCard(2, CardType.Attack, CardRarity.Unco
         DynamicVars.Repeat.UpgradeValueBy(1m);
         DynamicVars["FishbonesDamage"].UpgradeValueBy(3m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
 }
 
 // Zapper hit. Applies Weak; if the enemy was already Weak, applies Vulnerable too.

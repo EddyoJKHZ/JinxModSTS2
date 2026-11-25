@@ -128,6 +128,9 @@ public class JinxHotSwap() : JinxModCard(0, CardType.Skill, CardRarity.Uncommon,
     {
         DynamicVars.Energy.UpgradeValueBy(1m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
 }
 
 // Three swaps in a row: every swap payoff fires three times.
@@ -147,6 +150,9 @@ public class JinxShellGame() : JinxModCard(1, CardType.Skill, CardRarity.Uncommo
     {
         EnergyCost.UpgradeBy(-1);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
 }
 
 // Zapper blast: damage and Weak on every enemy.

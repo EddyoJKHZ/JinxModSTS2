@@ -6,6 +6,8 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.HoverTips;
+using JinxMod.JinxModCode.Powers;
 
 namespace JinxMod.JinxModCode.Cards;
 
@@ -34,4 +36,7 @@ public class JinxSwitcheroo() : JinxModCard(1, CardType.Skill, CardRarity.Basic,
     {
         EnergyCost.UpgradeBy(-1);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
 }
