@@ -80,7 +80,7 @@ public class ScrapMagnet : JinxModRelic
 }
 
 // Rare: every 3rd swap in a combat damages every enemy. Called from Weapons.Swap.
-public class HairTriggerDetonator : JinxModRelic
+public class DynamiteBundle : JinxModRelic
 {
     public override RelicRarity Rarity => RelicRarity.Rare;
 

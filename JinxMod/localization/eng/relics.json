@@ -17,7 +17,7 @@
   "JINXMOD-SCRAP_MAGNET.title": "Scrap Magnet",
   "JINXMOD-SCRAP_MAGNET.description": "At the start of each combat, add a [gold]Mini Rocket[/gold] to your hand.",
   "JINXMOD-SCRAP_MAGNET.flavor": "Everything is a weapon if you're brave enough.",
-  "JINXMOD-HAIR_TRIGGER_DETONATOR.title": "Hair-Trigger Detonator",
-  "JINXMOD-HAIR_TRIGGER_DETONATOR.description": "Every 3rd time you swap guns each combat, deal 10 damage to ALL enemies.",
-  "JINXMOD-HAIR_TRIGGER_DETONATOR.flavor": "Don't look at it funny."
+  "JINXMOD-DYNAMITE_BUNDLE.title": "Dynamite Bundle",
+  "JINXMOD-DYNAMITE_BUNDLE.description": "Every 3rd time you swap guns, deal 10 damage to ALL enemies.",
+  "JINXMOD-DYNAMITE_BUNDLE.flavor": "\"Is it supposed to be making that noise?\" \"Don't worry about it!\""
 }

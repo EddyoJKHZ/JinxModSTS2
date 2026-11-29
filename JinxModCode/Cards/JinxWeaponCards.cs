@@ -51,7 +51,7 @@ public static class Weapons
         // Relics that care about swapping.
         var tape = me.Player!.GetRelic<DuctTape>();
         if (tape != null) await tape.OnSwap();
-        var detonator = me.Player!.GetRelic<HairTriggerDetonator>();
+        var detonator = me.Player!.GetRelic<DynamiteBundle>();
         if (detonator != null) await detonator.OnSwap(source.CombatState!);
 
         // Rocket Factory: a Mini Rocket whenever you swap to Fishbones.
