@@ -69,4 +69,8 @@ public class JinxMod : PlaceholderCharacterModel
             new Godot.Color(0.30f, 0.80f, 1.00f));  // burst colour
 
     public override string? CustomEnergyCounterPath => null;
+    public override string CustomArmPointingTexturePath => "jinx_arm_pointing.png".CharacterUiPath();
+    public override string CustomArmRockTexturePath => "jinx_arm_rock.png".CharacterUiPath();
+    public override string CustomArmPaperTexturePath => "jinx_arm_paper.png".CharacterUiPath();
+    public override string CustomArmScissorsTexturePath => "jinx_arm_scissors.png".CharacterUiPath();
 }
