@@ -34,5 +34,11 @@
   "JINXMOD-HOT_BARREL_POWER.smartDescription": "Whenever you play an Attack while holding [gold]Pow-Pow[/gold], gain {Amount} [gold]Vigor[/gold].",
   "JINXMOD-RICOCHET_POWER.title": "Ricochet",
   "JINXMOD-RICOCHET_POWER.description": "Whenever you play an Attack, deal damage equal to this power's amount to a random enemy.",
-  "JINXMOD-RICOCHET_POWER.smartDescription": "Whenever you play an Attack, deal {Amount} damage to a random enemy."
+  "JINXMOD-RICOCHET_POWER.smartDescription": "Whenever you play an Attack, deal {Amount} damage to a random enemy.",
+  "JINXMOD-WIND_UP_POWER.title": "Wind Up",
+  "JINXMOD-WIND_UP_POWER.description": "Lose [gold]Strength[/gold] at the end of your turn.",
+  "JINXMOD-WIND_UP_POWER.smartDescription": "Lose {Amount} [gold]Strength[/gold] at the end of your turn.",
+  "JINXMOD-OVERDRIVE_POWER.title": "Overdrive",
+  "JINXMOD-OVERDRIVE_POWER.description": "Every few swaps, gain 1 [gold]Strength[/gold].",
+  "JINXMOD-OVERDRIVE_POWER.smartDescription": "Every {Amount} times you swap guns, gain 1 [gold]Strength[/gold]."
 }

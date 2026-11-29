@@ -48,6 +48,7 @@ public abstract class JinxGunCard(
         }
         else
         {
+            // Keep this as separate attacks per hit: Vigor only applies to the first hit this way (balance depends on it).
             for (int i = 0; i < DynamicVars.Repeat.IntValue; i++)
             {
                 await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
@@ -74,12 +75,12 @@ public class JinxStrike() : JinxGunCard(1, CardRarity.Basic, powPowDamage: 3, po
 }
 
 // Commons
-public class JinxRevUp() : JinxGunCard(1, CardRarity.Common, powPowDamage: 2, powPowHits: 4, fishbonesDamage: 6, upHits: 1, upFishbones: 2) { }
+public class JinxRevUp() : JinxGunCard(1, CardRarity.Common, powPowDamage: 2, powPowHits: 4, fishbonesDamage: 9, upHits: 1, upFishbones: 2) { }
 public class JinxLooseRounds() : JinxGunCard(1, CardRarity.Common, powPowDamage: 4, powPowHits: 2, fishbonesDamage: 9, upHits: 1, upFishbones: 4) { }
 public class JinxCheapShot() : JinxGunCard(0, CardRarity.Common, powPowDamage: 2, powPowHits: 2, fishbonesDamage: 5, upHits: 1, upFishbones: 2) { }
 public class JinxHeavyBarrel() : JinxGunCard(2, CardRarity.Common, powPowDamage: 3, powPowHits: 4, fishbonesDamage: 14, upHits: 1, upFishbones: 3) { }
 
 // Uncommons
-public class JinxOverheat() : JinxGunCard(2, CardRarity.Uncommon, powPowDamage: 2, powPowHits: 7, fishbonesDamage: 10, upHits: 1, upFishbones: 2) { }
+public class JinxOverheat() : JinxGunCard(2, CardRarity.Uncommon, powPowDamage: 2, powPowHits: 7, fishbonesDamage: 14, upHits: 1, upFishbones: 3) { }
 public class JinxBigBoom() : JinxGunCard(1, CardRarity.Uncommon, powPowDamage: 4, powPowHits: 1, fishbonesDamage: 12, upPowPowDamage: 2, upFishbones: 3) { }
 public class JinxBlastRadius() : JinxGunCard(2, CardRarity.Uncommon, powPowDamage: 3, powPowHits: 3, fishbonesDamage: 14, fishbonesSplash: 8, upHits: 1, upFishbones: 3, upSplash: 2) { }

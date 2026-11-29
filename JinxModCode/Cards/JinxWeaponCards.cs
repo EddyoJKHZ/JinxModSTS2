@@ -67,6 +67,13 @@ public static class Weapons
         {
             await roulette.Spin(choiceContext);
         }
+
+                // Overdrive: every few swaps, gain Strength.
+        var overdrive = me.GetPower<OverdrivePower>();
+        if (overdrive != null)
+        {
+            await overdrive.OnSwap(choiceContext);
+        }
     }
 }
 
@@ -103,7 +110,7 @@ public class JinxScatterShot() : JinxModCard(1, CardType.Attack, CardRarity.Comm
     [
         new DamageVar(1m, ValueProp.Move),
         new RepeatVar(5),
-        new DamageVar("FishbonesDamage", 5m, ValueProp.Move)
+        new DamageVar("FishbonesDamage", 8m, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -139,8 +146,8 @@ public class JinxSuperMegaDeathRocket() : JinxModCard(3, CardType.Attack, CardRa
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(30m, ValueProp.Move),
-        new DamageVar("Splash", 10m, ValueProp.Move)
+        new DamageVar(40m, ValueProp.Move),
+        new DamageVar("Splash", 12m, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -163,7 +170,7 @@ public class JinxSuperMegaDeathRocket() : JinxModCard(3, CardType.Attack, CardRa
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(6m);
+        DynamicVars.Damage.UpgradeValueBy(8m);
         DynamicVars["Splash"].UpgradeValueBy(2m);
     }
 
