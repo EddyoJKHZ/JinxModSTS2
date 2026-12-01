@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace JinxMod.JinxModCode.Relics;
 
@@ -17,7 +18,21 @@ public class TrustyGuns : JinxModRelic
     public override RelicRarity Rarity => RelicRarity.Starter;
 
     // Remembers the last gun Jinx held, so each fight starts with it.
-    public bool FishbonesEquipped { get; set; }
+    private int _gun;   // 0 = Pow-Pow, 1 = Fishbones
+
+    // Saved with the run, so the gun carries over between fights and stays in sync in multiplayer.
+    [SavedProperty]
+    public int Gun
+    {
+        get => _gun;
+        set => _gun = value;
+    }
+
+    public bool FishbonesEquipped
+    {
+        get => Gun == 1;
+        set => Gun = value ? 1 : 0;
+    }
 
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {

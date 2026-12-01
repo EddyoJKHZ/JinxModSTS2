@@ -146,8 +146,9 @@ public class JinxSuperMegaDeathRocket() : JinxModCard(3, CardType.Attack, CardRa
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(40m, ValueProp.Move),
-        new DamageVar("Splash", 12m, ValueProp.Move)
+        new DamageVar(25m, ValueProp.Move),
+        new DamageVar("Splash", 8m, ValueProp.Move),
+        new DynamicVar("Execute", 35m)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -161,6 +162,12 @@ public class JinxSuperMegaDeathRocket() : JinxModCard(3, CardType.Attack, CardRa
 
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
 
+        // Execute: if the target survived with less than the threshold in HP, it dies (Block doesn't matter).
+        if (!cardPlay.Target.IsDead && cardPlay.Target.CurrentHp < DynamicVars["Execute"].IntValue)
+        {
+            await CreatureCmd.Kill(cardPlay.Target);
+        }
+
         var others = CombatState!.HittableEnemies.Where(e => e != cardPlay.Target).ToList();
         foreach (Creature enemy in others)
         {
@@ -170,8 +177,9 @@ public class JinxSuperMegaDeathRocket() : JinxModCard(3, CardType.Attack, CardRa
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(8m);
+        DynamicVars.Damage.UpgradeValueBy(4m);
         DynamicVars["Splash"].UpgradeValueBy(2m);
+        DynamicVars["Execute"].UpgradeValueBy(10m);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

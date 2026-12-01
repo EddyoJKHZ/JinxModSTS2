@@ -59,6 +59,7 @@ public static class JinxWeaponLook
                        && (wanted == PowPowTex || wanted == FishbonesTex);
         if (gunSwap)
         {
+            JinxSfx.Play(node, "jinx_swap.wav");
             SpawnPoof(node);
             node.GetTree().CreateTimer(PoofSwapDelay).Timeout += () =>
             {

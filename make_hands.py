@@ -1,11 +1,11 @@
-# Jinx's hand for the multiplayer relic screen. 400x800 canvas, arm enters from the bottom.
-# Pointing: fingertip at (163,10). Fight poses: wrist at about y=600 (the shake pivot is (197,600)).
+# Jinx's hand for the multiplayer relic screen. 422x1200 canvas (same as the game's own hand images):
+# hand at the top, long forearm + sleeve below. Pointing fingertip at x=163, y~12.
 # Style after Jinx's reference: black fingerless glove, gold knuckle studs, thin fingers with
 # rounded nails (pink/blue), purple ribbed sleeve.
 from PIL import Image, ImageDraw
 import math, sys, os
 S = 3
-W, H = 400, 800
+W, H = 422, 1200
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 
 SKIN=(246,226,206,255); SHADE=(214,184,160,255); LINE=(34,22,42,255)
@@ -42,12 +42,9 @@ def nail(d, tip, ang, color, w=17, grow=0):
 
 def render(pose):
     point = (pose == "point")
-    cx = 220 if point else 200            # glove centre (pointing: index finger lands on x=163)
-    L = {"index":142, "middle":158, "ring":146, "pinky":116}
-    if point:
-        wy = 33 + L["index"] + (170-14)   # fingertip centre at y=33, so the nail's outer edge is at y~10
-    else:
-        wy = 600
+    cx = 220                              # glove centre (index finger lands on x=163)
+    L = {"index":142, "middle":146, "ring":134, "pinky":108}
+    wy = 330                              # bottom of the palm, same in every pose
     ptop = wy - 170
     xs = {"index":cx-57, "middle":cx-19, "ring":cx+19, "pinky":cx+57}
     ang = {"index":-6, "middle":-1, "ring":4, "pinky":10}
@@ -69,9 +66,10 @@ def render(pose):
     th_base, th_ang, th_len = th
     th_tip = along(th_base, th_ang, th_len)
 
-    tube = (cx-50, wy-30, cx+52, wy+96)
-    sleeve_top = wy + 86
-    sleeve = (cx-68, sleeve_top, cx+70, 830)
+    tube = (cx-50, wy-30, cx+52, wy+76)
+    sleeve_top = wy + 56
+    def hw(y): return 56 + (98-56)*(y-sleeve_top)/(H-sleeve_top)   # sleeve half-width, widens downward
+    sleeve_pts = [(cx-hw(sleeve_top), sleeve_top), (cx+hw(sleeve_top), sleeve_top), (cx+hw(H+20), H+20), (cx-hw(H+20), H+20)]
     palm = (cx-77, ptop, cx+77, wy)
 
     img = Image.new("RGBA", (W*S, H*S), (0,0,0,0))
@@ -84,7 +82,7 @@ def render(pose):
     capsule(d, th_base, th_tip, 30, LINE, grow=OL)
     rrect(d, palm, 30, LINE, grow=OL)
     rrect(d, tube, 10, LINE, grow=OL)
-    rrect(d, sleeve, 10, LINE, grow=OL)
+    d.polygon([P(p) for p in sleeve_pts], fill=LINE); d.line([P(p) for p in sleeve_pts+[sleeve_pts[0]]], fill=LINE, width=int(2*OL*S), joint='curve')
     for n in curled:
         x = xs[n]; rrect(d, (x-16, ptop-38, x+16, ptop+16), 15, LINE, grow=OL)
     for n, b, a, ln in fingers:
@@ -108,18 +106,25 @@ def render(pose):
     rrect(d, tube, 10, GLOVE)
     rrect(d, palm, 30, GLOVE)
     rrect(d, (cx-69, ptop+8, cx+69, ptop+26), 9, GLOVE_HI)
-    rrect(d, (cx-56, sleeve_top-18, cx+58, sleeve_top+2), 6, GLOVE_HI)
-    rrect(d, sleeve, 10, PURPLE)
-    x = sleeve[0] + 12
-    while x < sleeve[2] - 6:
-        capsule(d, (x, sleeve_top+8), (x, 830), 4, PURPLE_D); x += 14
+    d.polygon([P(p) for p in sleeve_pts], fill=PURPLE)
+    for k in (-0.84,-0.56,-0.28,0,0.28,0.56,0.84):
+        capsule(d, (cx+k*hw(sleeve_top+8), sleeve_top+8), (cx+k*hw(H), H), 4, PURPLE_D)
+    # wide ribbed cuff where the glove meets the sleeve
+    rrect(d, (cx-hw(sleeve_top)-3, sleeve_top-6, cx+hw(sleeve_top)+3, sleeve_top+16), 8, PURPLE_D)
     for n in xs:
         sx, sy = xs[n], ptop + 34
         circle(d, (sx, sy), 10, LINE); circle(d, (sx, sy), 8, GOLD); circle(d, (sx-2, sy-2), 3, (255,236,170,255))
     for sx in (cx-38, cx, cx+38):
         capsule(d, (sx, ptop+58), (sx, ptop+120), 3, GLOVE_D)
     capsule(d, (cx-60, wy-26), (cx+60, wy-26), 3, GLOVE_D)
-    return img.resize((W, H), Image.LANCZOS)
+    out = img.resize((W, H), Image.LANCZOS)
+    px = out.load()
+    for y in range(H-110, H):
+        f = (H - y) / 110.0
+        for x in range(W):
+            r,g,b,a = px[x,y]
+            if a: px[x,y] = (r,g,b,int(a*f))
+    return out
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)

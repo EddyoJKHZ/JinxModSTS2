@@ -4,6 +4,7 @@ using HarmonyLib;
 using JinxMod.JinxModCode.Powers;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using JinxCharacter = JinxMod.JinxModCode.Character.JinxMod;
+using MegaCrit.Sts2.Core.Commands;
 
 namespace JinxMod.JinxModCode.Patches;
 
@@ -52,6 +53,7 @@ public static class JinxReactionPatch
                 if (JinxWeaponLook.IsZapper(__instance.Entity))
                 {
                     JinxWeaponLook.Apply(__instance);
+                    JinxSfx.Play(body, "jinx_zapper.wav");
                     ZapSpark(body, BarrelZapper);
                     t = body.CreateTween();
                     t.TweenProperty(body, "position:x", -12f, 0.04f)
@@ -61,6 +63,7 @@ public static class JinxReactionPatch
                 }
                 else if (__instance.Entity.HasPower<FishbonesPower>())
                 {
+                    JinxSfx.Play(body, "jinx_fishbones.wav");
                     RocketBlast(body, BarrelFishbones);
                     t = body.CreateTween();
                     t.SetParallel(true);
@@ -75,6 +78,7 @@ public static class JinxReactionPatch
                 }
                 else
                 {
+                    JinxSfx.Play(body, "jinx_powpow.wav");
                     MuzzleFlash(body, BarrelPowPow);
                     t = body.CreateTween();
                     t.TweenProperty(body, "position:x", -RecoilDistance, 0.05f)
