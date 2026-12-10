@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qa8kjdpajj5c"
-valid=false
+uid="uid://dawi58qhqqpc6"
+path="res://.godot/imported/hot_barrel_power.png-66d2836c875ea9a88df2c0180998ab36.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://jinx_energy_layer1.jpg"
+source_file="res://JinxMod/images/powers/big/hot_barrel_power.png"
+dest_files=["res://.godot/imported/hot_barrel_power.png-66d2836c875ea9a88df2c0180998ab36.ctex"]
 
 [params]
 

@@ -8,6 +8,8 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Models;
 
 
 namespace JinxMod.JinxModCode.Cards;
@@ -21,10 +23,11 @@ public abstract class JinxGunCard(
     int upHits = 0, int upPowPowDamage = 0, int upFishbones = 0, int upSplash = 0)
     : JinxModCard(cost, CardType.Attack, rarity, TargetType.AnyEnemy)
 {
+    public const int VigorPerShot = 3;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(powPowDamage, ValueProp.Move),
-        new RepeatVar(powPowHits),
+        new JinxShotsVar(powPowHits),
         new DamageVar("FishbonesDamage", fishbonesDamage, ValueProp.Move),
         new DamageVar("FishbonesSplash", fishbonesSplash, ValueProp.Move)
     ];
@@ -48,17 +51,16 @@ public abstract class JinxGunCard(
         }
         else
         {
-            // Keep this as separate attacks per hit: Vigor only applies to the first hit this way (balance depends on it).
-            for (int i = 0; i < DynamicVars.Repeat.IntValue; i++)
-            {
-                await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
-            }
+            int extraShots = 0;
+            var vigor = Owner.Creature.GetPower<VigorPower>();
+            if (vigor != null) extraShots = vigor.Amount / VigorPerShot;
+            await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target).WithHitCount(DynamicVars["Repeat"].IntValue + extraShots).Execute(choiceContext);
         }
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Repeat.UpgradeValueBy(upHits);
+        DynamicVars["Repeat"].UpgradeValueBy(upHits);
         DynamicVars.Damage.UpgradeValueBy(upPowPowDamage);
         DynamicVars["FishbonesDamage"].UpgradeValueBy(upFishbones);
         DynamicVars["FishbonesSplash"].UpgradeValueBy(upSplash);
@@ -66,6 +68,20 @@ public abstract class JinxGunCard(
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<PowPowPower>(), HoverTipFactory.FromPower<FishbonesPower>()];
+
+    public class JinxShotsVar : DynamicVar
+    {
+        public JinxShotsVar(decimal baseValue) : base("Repeat", baseValue) { }
+
+        public override void UpdateCardPreview(CardModel card, CardPreviewMode previewMode, Creature? target, bool runGlobalHooks)
+        {
+            PreviewValue = BaseValue;
+            var creature = card.Owner?.Creature;
+            if (creature == null || creature.HasPower<FishbonesPower>()) return;
+            var vigor = creature.GetPower<VigorPower>();
+            if (vigor != null) PreviewValue = BaseValue + vigor.Amount / JinxGunCard.VigorPerShot;
+        }
+    }
 }
 
 // Starter (Strike tag so base-game Strike effects work on it): 3x2 vs 6, upgrades to 3x3 vs 9.
@@ -77,7 +93,6 @@ public class JinxStrike() : JinxGunCard(1, CardRarity.Basic, powPowDamage: 3, po
 // Commons
 public class JinxRevUp() : JinxGunCard(1, CardRarity.Common, powPowDamage: 2, powPowHits: 4, fishbonesDamage: 9, upHits: 1, upFishbones: 2) { }
 public class JinxLooseRounds() : JinxGunCard(1, CardRarity.Common, powPowDamage: 4, powPowHits: 2, fishbonesDamage: 9, upHits: 1, upFishbones: 4) { }
-public class JinxCheapShot() : JinxGunCard(0, CardRarity.Common, powPowDamage: 2, powPowHits: 2, fishbonesDamage: 5, upHits: 1, upFishbones: 2) { }
 public class JinxHeavyBarrel() : JinxGunCard(2, CardRarity.Common, powPowDamage: 3, powPowHits: 4, fishbonesDamage: 14, upHits: 1, upFishbones: 3) { }
 
 // Uncommons

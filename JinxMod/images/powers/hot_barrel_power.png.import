@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cf7m33qdufpjn"
-path="res://.godot/imported/jinx_arm_scissors.png-d656a9c54cc3316f70854b9d822c0046.ctex"
+uid="uid://c7328dgfq24ew"
+path="res://.godot/imported/hot_barrel_power.png-198fd459a2e0f64fc98b4028e8adae84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://jinx_arm_scissors.png"
-dest_files=["res://.godot/imported/jinx_arm_scissors.png-d656a9c54cc3316f70854b9d822c0046.ctex"]
+source_file="res://JinxMod/images/powers/hot_barrel_power.png"
+dest_files=["res://.godot/imported/hot_barrel_power.png-198fd459a2e0f64fc98b4028e8adae84.ctex"]
 
 [params]
 

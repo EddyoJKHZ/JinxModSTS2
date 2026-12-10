@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd8xblefcav2c"
-path="res://.godot/imported/jinx_arm_paper.png-5d8d9c3060ee2c9475f8369f361c71c5.ctex"
+uid="uid://b8rf5l52lqv5a"
+path="res://.godot/imported/recoil_boost.png-169bfbeeb5e7228456763553108c6bf1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://jinx_arm_paper.png"
-dest_files=["res://.godot/imported/jinx_arm_paper.png-5d8d9c3060ee2c9475f8369f361c71c5.ctex"]
+source_file="res://JinxMod/images/powers/big/recoil_boost.png"
+dest_files=["res://.godot/imported/recoil_boost.png-169bfbeeb5e7228456763553108c6bf1.ctex"]
 
 [params]
 

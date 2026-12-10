@@ -56,7 +56,8 @@ public class JinxMod : PlaceholderCharacterModel
             return icon;
         }
     }
-    public override string CustomIconTexturePath => "character_icon_char_name.png".CharacterUiPath();
+    public override string CustomIconTexturePath => "jinx_icon.png".CharacterUiPath();
+    public override string CustomIconOutlineTexturePath => "jinx_icon_outline.png".CharacterUiPath();    
     public override string CustomCharacterSelectIconPath => "char_select_char_name.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_char_name_locked.png".CharacterUiPath();
     public override string CustomMapMarkerPath => "map_marker_char_name.png".CharacterUiPath();
@@ -73,4 +74,5 @@ public class JinxMod : PlaceholderCharacterModel
     public override string CustomArmRockTexturePath => "jinx_arm_rock.png".CharacterUiPath();
     public override string CustomArmPaperTexturePath => "jinx_arm_paper.png".CharacterUiPath();
     public override string CustomArmScissorsTexturePath => "jinx_arm_scissors.png".CharacterUiPath();
+    public override string CharacterSelectSfx => "event:/sfx/characters/defect/defect_lightning_evoke";
 }

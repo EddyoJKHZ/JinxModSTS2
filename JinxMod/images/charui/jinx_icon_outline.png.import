@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbpg7mrhen06j"
-path="res://.godot/imported/jinx_arm_rock.png-2123ee5b18b60e1a57cf2e579496af30.ctex"
+uid="uid://ditcf4uysfcwb"
+path="res://.godot/imported/jinx_icon_outline.png-00c02ceef7ab3a22f0389f9cd2eabfc1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://jinx_arm_rock.png"
-dest_files=["res://.godot/imported/jinx_arm_rock.png-2123ee5b18b60e1a57cf2e579496af30.ctex"]
+source_file="res://JinxMod/images/charui/jinx_icon_outline.png"
+dest_files=["res://.godot/imported/jinx_icon_outline.png-00c02ceef7ab3a22f0389f9cd2eabfc1.ctex"]
 
 [params]
 
