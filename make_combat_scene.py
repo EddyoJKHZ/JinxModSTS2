@@ -22,7 +22,7 @@ P, q = a.period, a.period / 4
 sx, sy = s * (1 - a.breath / 2), s * (1 + a.breath)
 flip = "\nflip_h = true" if a.flip else ""
 
-scene = f'''[gd_scene load_steps=4 format=3]
+scene = f'''[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Texture2D" path="res://JinxMod/images/combat/jinx_combat.png" id="1_tex"]
 
@@ -55,9 +55,50 @@ tracks/1/keys = {{
 "values": [0.0, {a.sway:.4f}, 0.0, {-a.sway:.4f}, 0.0]
 }}
 
+[sub_resource type="Animation" id="Animation_die"]
+resource_name = "die"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {{
+"times": PackedFloat32Array(0, 0.1, 1.0),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [0.0, 0.07, -1.5]
+}}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {{
+"times": PackedFloat32Array(0, 1.0),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2({s:.5f}, {s:.5f}), Vector2({s:.5f}, {s:.5f})]
+}}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/Sprite:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {{
+"times": PackedFloat32Array(0, 1.0),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.55, 0.55, 0.62, 1)]
+}}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_idle"]
 _data = {{
-"idle": SubResource("Animation_idle")
+"idle": SubResource("Animation_idle"),
+"die": SubResource("Animation_die")
 }}
 
 [node name="JinxVisuals" type="Node2D"]

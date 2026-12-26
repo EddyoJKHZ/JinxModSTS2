@@ -11,17 +11,17 @@ namespace JinxMod.JinxModCode.Patches;
 [HarmonyPatch(typeof(NCreature), nameof(NCreature.SetAnimationTrigger))]
 public static class JinxReactionPatch
 {
-    private const float RecoilDistance = 40f;   // attack: how far she is pushed back
-    private const float FlinchDistance = 30f;   // hit: how far she is knocked back
-    private const float HopHeight      = 30f;   // skill: how high she hops
-    private const float RecoilFishbones = 90f;   // Fishbones: how far she is pushed back
+    private const float RecoilDistance = 27f;   // attack: how far she is pushed back
+    private const float FlinchDistance = 20f;   // hit: how far she is knocked back
+    private const float HopHeight      = 20f;   // skill: how high she hops
+    private const float RecoilFishbones = 60f;   // Fishbones: how far she is pushed back
     private const float FishbonesTilt   = 5f;    // Fishbones: how far she leans back, in degrees
     private const float PowerUpScale   = 1.08f; // power: how much she puffs up
 
     // Where the barrel is, measured from her feet: x right, y negative = up.
-    private static readonly Vector2 BarrelPowPow    = new(250f, -160);
-    private static readonly Vector2 BarrelFishbones = new(150f, -230);
-    private static readonly Vector2 BarrelZapper = new(235f, -270f);
+    private static readonly Vector2 BarrelPowPow    = new(169f, -108f);
+    private static readonly Vector2 BarrelFishbones = new(101f, -155f);
+    private static readonly Vector2 BarrelZapper = new(159f, -182f);
     public static Node2D? GetBody(NCreature c)
     {
         if (c.Entity?.Player?.Character is not JinxCharacter) return null;
@@ -56,7 +56,7 @@ public static class JinxReactionPatch
                     JinxSfx.Play(body, "jinx_zapper.wav");
                     ZapSpark(body, BarrelZapper);
                     t = body.CreateTween();
-                    t.TweenProperty(body, "position:x", -12f, 0.04f)
+                    t.TweenProperty(body, "position:x", -8f, 0.04f)
                     .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
                     t.TweenProperty(body, "position:x", 0f, 0.2f)
                     .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
@@ -125,7 +125,7 @@ public static class JinxReactionPatch
     private static void MuzzleFlash(Node2D body, Vector2 pos)
     {
         var mat = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
-        var flash = new Node2D { Position = pos, ZIndex = 5, Scale = new Vector2(0.4f, 0.4f) };
+        var flash = new Node2D { Position = pos, ZIndex = 5, Scale = new Vector2(0.27f, 0.27f) };
         flash.AddChild(new Polygon2D { Polygon = Star(34f, 12f, 8), Color = new Color(1f, 0.75f, 0.25f), Material = mat });
         flash.AddChild(new Polygon2D { Polygon = Star(18f, 7f, 8), Color = new Color(1f, 1f, 0.9f), Material = mat });
         flash.Rotation = (float)GD.RandRange(0.0, Math.PI);
@@ -133,7 +133,7 @@ public static class JinxReactionPatch
 
         var ft = flash.CreateTween();
         ft.SetParallel(true);
-        ft.TweenProperty(flash, "scale", new Vector2(1.3f, 1.3f), 0.12f).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+        ft.TweenProperty(flash, "scale", new Vector2(0.88f, 0.88f), 0.12f).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
         ft.TweenProperty(flash, "modulate:a", 0f, 0.12f);
         ft.Chain().TweenCallback(Callable.From(flash.QueueFree));
     }
@@ -155,7 +155,7 @@ public static class JinxReactionPatch
     {
         var add = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
 
-        var fire = new Node2D { Position = pos, ZIndex = 5, Scale = new Vector2(0.3f, 0.3f) };
+        var fire = new Node2D { Position = pos, ZIndex = 5, Scale = new Vector2(0.2f, 0.2f) };
         fire.AddChild(new Polygon2D { Polygon = Star(90f, 28f, 10), Color = new Color(1f, 0.35f, 0.05f), Material = add });
         fire.AddChild(new Polygon2D { Polygon = Circle(46f, 20), Color = new Color(1f, 0.6f, 0.15f), Material = add });
         fire.AddChild(new Polygon2D { Polygon = Circle(24f, 16), Color = new Color(1f, 0.95f, 0.7f), Material = add });
@@ -164,7 +164,7 @@ public static class JinxReactionPatch
 
         var ft = fire.CreateTween();
         ft.SetParallel(true);
-        ft.TweenProperty(fire, "scale", new Vector2(1.5f, 1.5f), 0.2f)
+        ft.TweenProperty(fire, "scale", new Vector2(1.0f, 1.0f), 0.2f)
         .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
         ft.TweenProperty(fire, "modulate:a", 0f, 0.2f);
         ft.Chain().TweenCallback(Callable.From(fire.QueueFree));
@@ -175,15 +175,15 @@ public static class JinxReactionPatch
             Color = new Color(0.55f, 0.55f, 0.6f, 0.7f),
             Position = pos,
             ZIndex = 4,
-            Scale = new Vector2(0.5f, 0.5f),
+            Scale = new Vector2(0.34f, 0.34f),
         };
         body.AddChild(smoke);
 
         var st = smoke.CreateTween();
         st.SetParallel(true);
-        st.TweenProperty(smoke, "scale", new Vector2(2.2f, 2.2f), 0.7f)
+        st.TweenProperty(smoke, "scale", new Vector2(1.5f, 1.5f), 0.7f)
         .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
-        st.TweenProperty(smoke, "position", pos + new Vector2(-30f, -60f), 0.7f);
+        st.TweenProperty(smoke, "position", pos + new Vector2(-20f, -40f), 0.7f);
         st.TweenProperty(smoke, "modulate:a", 0f, 0.55f).SetDelay(0.15f);
         st.Chain().TweenCallback(Callable.From(smoke.QueueFree));
     }
@@ -192,7 +192,7 @@ public static class JinxReactionPatch
 private static void ZapSpark(Node2D body, Vector2 pos)
 {
     var add = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
-    var spark = new Node2D { Position = pos, ZIndex = 5, Scale = new Vector2(0.5f, 0.5f) };
+    var spark = new Node2D { Position = pos, ZIndex = 5, Scale = new Vector2(0.34f, 0.34f) };
     spark.AddChild(new Polygon2D { Polygon = Star(70f, 20f, 8), Color = new Color(0.3f, 0.75f, 1f), Material = add });
     spark.AddChild(new Polygon2D { Polygon = Star(36f, 12f, 8), Color = new Color(0.9f, 1f, 1f), Material = add });
 
@@ -210,7 +210,7 @@ private static void ZapSpark(Node2D body, Vector2 pos)
 
     var st = spark.CreateTween();
     st.SetParallel(true);
-    st.TweenProperty(spark, "scale", new Vector2(1.5f, 1.5f), 0.25f)
+    st.TweenProperty(spark, "scale", new Vector2(1.0f, 1.0f), 0.25f)
       .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
     st.TweenProperty(spark, "modulate:a", 0f, 0.25f).SetDelay(0.05f);
     st.Chain().TweenCallback(Callable.From(spark.QueueFree));
@@ -225,30 +225,6 @@ private static void ZapSpark(Node2D body, Vector2 pos)
         }
         return pts;
     }
-}
-
-    // Death: she falls over backwards and greys out.
-    [HarmonyPatch(typeof(NCreature), nameof(NCreature.StartDeathAnim))]
-    public static class JinxDeathPatch
-    {
-        private const float FallAngle = -80f;   // degrees; negative = falls backwards
-
-        public static void Postfix(NCreature __instance, ref float __result)
-        {
-            var body = JinxReactionPatch.GetBody(__instance);
-            if (body == null) return;
-
-            JinxReactionPatch.KillOld(body);
-            var t = body.CreateTween();
-            t.SetParallel(true);
-            t.TweenProperty(body, "rotation", Mathf.DegToRad(FallAngle), 0.7f)
-            .SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
-            t.TweenProperty(body, "position:x", -40f, 0.7f);
-            t.TweenProperty(body, "modulate", new Color(0.5f, 0.5f, 0.55f), 0.7f);
-            body.SetMeta("jinx_tween", t);
-
-            __result = Math.Max(__result, 0.8f);   // tell the game the death animation takes time
-        }
 }
 
 // Revive: stand her back up once the game's fade has hidden her.

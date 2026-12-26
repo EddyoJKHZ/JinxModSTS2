@@ -18,7 +18,7 @@ public static class JinxWeaponLook
     private const string DefaultTex   = "res://JinxMod/images/combat/jinx_combat.png";
 
     private const float PoofSwapDelay = 0.12f;                    // picture changes this long after the smoke starts
-    private static readonly Vector2 PoofCenter = new(0f, -180f);  // middle of her body, from her feet
+    private static readonly Vector2 PoofCenter = new(0f, -122f);  // middle of her body, from her feet
 
     private static readonly HashSet<Creature> _zapper = new();
 
@@ -94,24 +94,24 @@ public static class JinxWeaponLook
 
         var rng = new RandomNumberGenerator();
         rng.Randomize();
-        var cloud = new Node2D { Position = PoofCenter, ZIndex = 6, Scale = new Vector2(0.4f, 0.4f) };
+        var cloud = new Node2D { Position = PoofCenter, ZIndex = 6, Scale = new Vector2(0.27f, 0.27f) };
         for (int i = 0; i < 7; i++)
         {
             float g = 0.7f + rng.Randf() * 0.25f;
             cloud.AddChild(new Polygon2D
             {
-                Polygon = Disc(80f + rng.Randf() * 35f, 20),
+                Polygon = Disc(54f + rng.Randf() * 24f, 20),
                 Color = new Color(g, g, g + 0.05f, 0.95f),
-                Position = new Vector2(rng.RandfRange(-130f, 130f), rng.RandfRange(-180f, 180f)),
+                Position = new Vector2(rng.RandfRange(-88f, 88f), rng.RandfRange(-122f, 122f)),
             });
         }
         body.AddChild(cloud);
 
         var t = cloud.CreateTween();
         t.SetParallel(true);
-        t.TweenProperty(cloud, "scale", new Vector2(1.6f, 1.6f), 0.45f)
+        t.TweenProperty(cloud, "scale", new Vector2(1.08f, 1.08f), 0.45f)
          .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
-        t.TweenProperty(cloud, "position:y", PoofCenter.Y - 30f, 0.55f);
+        t.TweenProperty(cloud, "position:y", PoofCenter.Y - 20f, 0.55f);
         t.TweenProperty(cloud, "modulate:a", 0f, 0.35f).SetDelay(0.2f);
         t.Chain().TweenCallback(Callable.From(cloud.QueueFree));
     }
