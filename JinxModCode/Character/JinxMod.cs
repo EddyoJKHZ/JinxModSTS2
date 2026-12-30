@@ -75,4 +75,5 @@ public class JinxMod : PlaceholderCharacterModel
     public override string CustomArmPaperTexturePath => "jinx_arm_paper.png".CharacterUiPath();
     public override string CustomArmScissorsTexturePath => "jinx_arm_scissors.png".CharacterUiPath();
     public override string CharacterSelectSfx => "event:/sfx/characters/defect/defect_lightning_evoke";
+    public override string? CustomMerchantAnimPath => "res://JinxMod/scenes/jinx_merchant.tscn";
 }

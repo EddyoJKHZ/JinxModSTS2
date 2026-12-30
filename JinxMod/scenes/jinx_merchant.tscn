@@ -1,0 +1,208 @@
+[gd_scene load_steps=49 format=3]
+
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/000.png" id="m0"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/001.png" id="m1"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/002.png" id="m2"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/003.png" id="m3"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/004.png" id="m4"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/005.png" id="m5"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/006.png" id="m6"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/007.png" id="m7"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/008.png" id="m8"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/009.png" id="m9"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/010.png" id="m10"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/011.png" id="m11"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/012.png" id="m12"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/013.png" id="m13"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/014.png" id="m14"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/015.png" id="m15"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/016.png" id="m16"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/017.png" id="m17"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/018.png" id="m18"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/019.png" id="m19"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/020.png" id="m20"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/021.png" id="m21"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/022.png" id="m22"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/023.png" id="m23"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/024.png" id="m24"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/025.png" id="m25"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/026.png" id="m26"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/027.png" id="m27"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/028.png" id="m28"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/029.png" id="m29"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/030.png" id="m30"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/031.png" id="m31"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/032.png" id="m32"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/033.png" id="m33"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/034.png" id="m34"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/035.png" id="m35"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/036.png" id="m36"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/037.png" id="m37"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/038.png" id="m38"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/039.png" id="m39"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/040.png" id="m40"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/041.png" id="m41"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/042.png" id="m42"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/043.png" id="m43"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/044.png" id="m44"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/045.png" id="m45"]
+[ext_resource type="Texture2D" path="res://JinxMod/images/combat/anim/idle1/046.png" id="m46"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_shop"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("m0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m19")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m29")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m32")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m34")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m35")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m37")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m39")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m40")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m45")
+}, {
+"duration": 1.0,
+"texture": ExtResource("m46")
+}],
+"loop": true,
+"name": &"shop_idle",
+"speed": 20.0
+}]
+
+[node name="JinxMerchant" type="Node2D"]
+
+[node name="Anim" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.25, 1.25)
+sprite_frames = SubResource("SpriteFrames_shop")
+animation = &"shop_idle"
+autoplay = "shop_idle"
+centered = false
+offset = Vector2(-334, -458)

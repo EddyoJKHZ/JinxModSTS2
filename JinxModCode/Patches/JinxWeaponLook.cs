@@ -24,6 +24,17 @@ public static class JinxWeaponLook
 
     public static bool IsZapper(Creature c) => _zapper.Contains(c);
 
+    // ---- Rocket pose (cards that fire rockets use the Fishbones animation whatever gun she holds) ----
+    private static readonly HashSet<Creature> _rocket = new();
+    public static bool IsRocket(Creature c) => _rocket.Contains(c);
+    public static void SetRocket(Creature c) => _rocket.Add(c);
+    public static void ClearRocketAfter(Creature c, float seconds)
+    {
+        var node = NCombatRoom.Instance?.GetCreatureNode(c);
+        if (node == null) { _rocket.Remove(c); return; }
+        node.GetTree().CreateTimer(seconds).Timeout += () => _rocket.Remove(c);
+    }
+
     // ---- Zapper pose (shown by the Attack reaction, cleared shortly after) ----
     public static void SetZapper(Creature c) => _zapper.Add(c);
 
@@ -73,6 +84,7 @@ public static class JinxWeaponLook
     public static void Apply(NCreature node)
     {
         if (node.Entity?.Player?.Character is not JinxCharacter) return;
+        if (JinxAnim.Get(node) != null) { JinxAnim.Idle(node); return; }
         var sprite = node.Visuals?.GetNodeOrNull<Sprite2D>("%Visuals/Sprite");
         if (sprite == null) return;
 

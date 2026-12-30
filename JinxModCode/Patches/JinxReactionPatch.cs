@@ -11,17 +11,19 @@ namespace JinxMod.JinxModCode.Patches;
 [HarmonyPatch(typeof(NCreature), nameof(NCreature.SetAnimationTrigger))]
 public static class JinxReactionPatch
 {
-    private const float RecoilDistance = 27f;   // attack: how far she is pushed back
-    private const float FlinchDistance = 20f;   // hit: how far she is knocked back
-    private const float HopHeight      = 20f;   // skill: how high she hops
-    private const float RecoilFishbones = 60f;   // Fishbones: how far she is pushed back
-    private const float FishbonesTilt   = 5f;    // Fishbones: how far she leans back, in degrees
-    private const float PowerUpScale   = 1.08f; // power: how much she puffs up
+    private const float HopHeight    = 20f;   // skill: how high she hops
+    private const float PowerUpScale = 1.08f; // power: how much she puffs up
+    private const float ClipFps      = 20f;   // the animation clips play at 20 frames per second
 
-    // Where the barrel is, measured from her feet: x right, y negative = up.
-    private static readonly Vector2 BarrelPowPow    = new(169f, -108f);
-    private static readonly Vector2 BarrelFishbones = new(101f, -155f);
-    private static readonly Vector2 BarrelZapper = new(159f, -182f);
+    // One attack clip: which clip, which frame the shot happens on, where the gun tip is (measured from her feet).
+    private sealed record Atk(string Clip, int Fire, Vector2 Muzzle, string Kind);
+
+    private static readonly Atk PowPow    = new("powpow",    8, new Vector2(158f,  -95f), "pow");
+    private static readonly Atk Fishbones = new("fishbones", 0, new Vector2(227f, -167f), "fish");
+    private static readonly Atk Zapper1   = new("zapper1",   2, new Vector2(195f, -197f), "zap");
+    private static readonly Atk Zapper2   = new("zapper2",   3, new Vector2(167f, -185f), "zap");
+    private static bool _zapperAlt;
+
     public static Node2D? GetBody(NCreature c)
     {
         if (c.Entity?.Player?.Character is not JinxCharacter) return null;
@@ -50,51 +52,13 @@ public static class JinxReactionPatch
         switch (trigger)
         {
             case "Attack":
-                if (JinxWeaponLook.IsZapper(__instance.Entity))
-                {
-                    JinxWeaponLook.Apply(__instance);
-                    JinxSfx.Play(body, "jinx_zapper.wav");
-                    ZapSpark(body, BarrelZapper);
-                    t = body.CreateTween();
-                    t.TweenProperty(body, "position:x", -8f, 0.04f)
-                    .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-                    t.TweenProperty(body, "position:x", 0f, 0.2f)
-                    .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
-                }
-                else if (__instance.Entity.HasPower<FishbonesPower>())
-                {
-                    JinxSfx.Play(body, "jinx_fishbones.wav");
-                    RocketBlast(body, BarrelFishbones);
-                    t = body.CreateTween();
-                    t.SetParallel(true);
-                    t.TweenProperty(body, "position:x", -RecoilFishbones, 0.06f)
-                    .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-                    t.TweenProperty(body, "rotation", Mathf.DegToRad(-FishbonesTilt), 0.06f)
-                    .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-                    t.Chain().TweenProperty(body, "position:x", 0f, 0.4f)
-                    .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
-                    t.TweenProperty(body, "rotation", 0f, 0.4f)
-                    .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
-                }
-                else
-                {
-                    JinxSfx.Play(body, "jinx_powpow.wav");
-                    MuzzleFlash(body, BarrelPowPow);
-                    t = body.CreateTween();
-                    t.TweenProperty(body, "position:x", -RecoilDistance, 0.05f)
-                    .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-                    t.TweenProperty(body, "position:x", 0f, 0.25f)
-                    .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
-                }
-                break;
+                AttackAnim(__instance, body);
+                return;
 
             case "Hit":
+                JinxAnim.Hit(__instance);
                 t = body.CreateTween();
-                t.SetParallel(true);
-                t.TweenProperty(body, "position:x", -FlinchDistance, 0.06f);
                 t.TweenProperty(body, "modulate", new Color(1f, 0.45f, 0.45f), 0.06f);
-                t.Chain().TweenProperty(body, "position:x", 0f, 0.25f)
-                 .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
                 t.TweenProperty(body, "modulate", Colors.White, 0.25f);
                 break;
 
@@ -119,6 +83,70 @@ public static class JinxReactionPatch
         }
 
         body.SetMeta("jinx_tween", t);
+    }
+
+    // ---- Attack: play the clip for her current weapon, fire the sound + effect on the shooting frame ----
+    private static void AttackAnim(NCreature node, Node2D body)
+    {
+        var a = JinxAnim.Get(node);
+        bool playing = a != null && a.Visible && a.IsPlaying();
+
+        Atk atk;
+        if (JinxWeaponLook.IsZapper(node.Entity))
+        {
+            // keep the same Zapper clip if she is already playing one, otherwise alternate
+            if (playing && a!.Animation == "zapper1") atk = Zapper1;
+            else if (playing && a!.Animation == "zapper2") atk = Zapper2;
+            else { _zapperAlt = !_zapperAlt; atk = _zapperAlt ? Zapper1 : Zapper2; }
+        }
+        else if (JinxWeaponLook.IsRocket(node.Entity) || node.Entity.HasPower<FishbonesPower>()) atk = Fishbones;
+        else atk = PowPow;
+
+        if (a == null || !a.Visible) { Fire(body, atk); return; }
+
+        // Same clip already playing (multi-hit attack): do NOT restart it.
+        if (playing && a.Animation == atk.Clip)
+        {
+            if (a.Frame >= atk.Fire)
+            {
+                a.Frame = atk.Fire;          // back to the firing pose, keep shooting
+                Fire(body, atk);
+            }
+            else QueueShot(node, body, a, atk, (atk.Fire - a.Frame) / ClipFps);   // still winding up: shoot when she gets there
+            return;
+        }
+
+        JinxAnim.Start(node, atk.Clip);
+        if (atk.Fire <= 0) Fire(body, atk);
+        else QueueShot(node, body, a, atk, atk.Fire / ClipFps);
+    }
+
+    private static void QueueShot(NCreature node, Node2D body, AnimatedSprite2D a, Atk atk, float delay)
+    {
+        node.GetTree().CreateTimer(delay).Timeout += () =>
+        {
+            if (!GodotObject.IsInstanceValid(node) || !GodotObject.IsInstanceValid(body)) return;
+            if (GodotObject.IsInstanceValid(a) && a.Visible && a.Animation == atk.Clip) Fire(body, atk);
+        };
+    }
+
+    private static void Fire(Node2D body, Atk atk)
+    {
+        switch (atk.Kind)
+        {
+            case "zap":
+                JinxSfx.Play(body, "jinx_zapper.wav");
+                ZapSpark(body, atk.Muzzle);
+                break;
+            case "fish":
+                JinxSfx.Play(body, "jinx_fishbones.wav");
+                RocketBlast(body, atk.Muzzle);
+                break;
+            default:
+                JinxSfx.Play(body, "jinx_powpow.wav");
+                MuzzleFlash(body, atk.Muzzle);
+                break;
+        }
     }
 
     // A quick yellow-white star at the barrel that swells and fades.
@@ -188,33 +216,34 @@ public static class JinxReactionPatch
         st.Chain().TweenCallback(Callable.From(smoke.QueueFree));
     }
 
-// Zapper: a small blue spark with a few jagged bolts shooting forward.
-private static void ZapSpark(Node2D body, Vector2 pos)
-{
-    var add = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
-    var spark = new Node2D { Position = pos, ZIndex = 5, Scale = new Vector2(0.34f, 0.34f) };
-    spark.AddChild(new Polygon2D { Polygon = Star(70f, 20f, 8), Color = new Color(0.3f, 0.75f, 1f), Material = add });
-    spark.AddChild(new Polygon2D { Polygon = Star(36f, 12f, 8), Color = new Color(0.9f, 1f, 1f), Material = add });
-
-    for (int b = 0; b < 5; b++)
+    // Zapper: a small blue spark with a few jagged bolts shooting forward.
+    private static void ZapSpark(Node2D body, Vector2 pos)
     {
-        float ang = (float)GD.RandRange(-0.9, 0.9);
-        var dir = Vector2.Right.Rotated(ang);
-        var perp = new Vector2(-dir.Y, dir.X);
-        var pts = new Vector2[6];
-        for (int i = 1; i < 6; i++)
-            pts[i] = dir * (i * 38f) + perp * (float)GD.RandRange(-16.0, 16.0);
-        spark.AddChild(new Line2D { Points = pts, Width = 6f, DefaultColor = new Color(0.75f, 0.95f, 1f), Material = add });
-    }
-    body.AddChild(spark);
+        var add = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
+        var spark = new Node2D { Position = pos, ZIndex = 5, Scale = new Vector2(0.34f, 0.34f) };
+        spark.AddChild(new Polygon2D { Polygon = Star(70f, 20f, 8), Color = new Color(0.3f, 0.75f, 1f), Material = add });
+        spark.AddChild(new Polygon2D { Polygon = Star(36f, 12f, 8), Color = new Color(0.9f, 1f, 1f), Material = add });
 
-    var st = spark.CreateTween();
-    st.SetParallel(true);
-    st.TweenProperty(spark, "scale", new Vector2(1.0f, 1.0f), 0.25f)
-      .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-    st.TweenProperty(spark, "modulate:a", 0f, 0.25f).SetDelay(0.05f);
-    st.Chain().TweenCallback(Callable.From(spark.QueueFree));
-}
+        for (int b = 0; b < 5; b++)
+        {
+            float ang = (float)GD.RandRange(-0.9, 0.9);
+            var dir = Vector2.Right.Rotated(ang);
+            var perp = new Vector2(-dir.Y, dir.X);
+            var pts = new Vector2[6];
+            for (int i = 1; i < 6; i++)
+                pts[i] = dir * (i * 38f) + perp * (float)GD.RandRange(-16.0, 16.0);
+            spark.AddChild(new Line2D { Points = pts, Width = 6f, DefaultColor = new Color(0.75f, 0.95f, 1f), Material = add });
+        }
+        body.AddChild(spark);
+
+        var st = spark.CreateTween();
+        st.SetParallel(true);
+        st.TweenProperty(spark, "scale", new Vector2(1.0f, 1.0f), 0.25f)
+          .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+        st.TweenProperty(spark, "modulate:a", 0f, 0.25f).SetDelay(0.05f);
+        st.Chain().TweenCallback(Callable.From(spark.QueueFree));
+    }
+
     private static Vector2[] Circle(float radius, int points)
     {
         var pts = new Vector2[points];
