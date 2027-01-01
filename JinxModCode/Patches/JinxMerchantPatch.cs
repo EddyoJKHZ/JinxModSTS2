@@ -8,9 +8,19 @@ namespace JinxMod.JinxModCode.Patches;
 // instead, so for her we play our own loop and skip the game's Spine calls.
 internal static class JinxMerchantHelper
 {
+    // The sprite may be the first child or nested one level down (BaseLib wraps converted scenes).
+    private static AnimatedSprite2D? FindSprite(NMerchantCharacter c)
+    {
+        if (c.GetChildCount() == 0) return null;
+        if (c.GetChild(0) is AnimatedSprite2D direct) return direct;
+        return c.FindChild("Anim", true, false) as AnimatedSprite2D;
+    }
+
     public static bool TryPlay(NMerchantCharacter c)
     {
-        if (c.GetChildCount() == 0 || c.GetChild(0) is not AnimatedSprite2D a) return false;
+        var a = FindSprite(c);
+        if (a == null) return false;
+        JinxSkinFrames.Ensure(a, true);
         if (!a.SpriteFrames.HasAnimation("shop_idle")) return false;
         if (!a.IsPlaying()) a.Play("shop_idle");
         return true;

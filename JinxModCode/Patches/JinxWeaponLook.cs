@@ -84,7 +84,8 @@ public static class JinxWeaponLook
     public static void Apply(NCreature node)
     {
         if (node.Entity?.Player?.Character is not JinxCharacter) return;
-        if (JinxAnim.Get(node) != null) { JinxAnim.Idle(node); return; }
+        var skinAnim = JinxAnim.Get(node);
+        if (skinAnim != null) { JinxSkinFrames.Ensure(skinAnim, JinxSkinFrames.IsMine(node)); JinxAnim.Idle(node); return; }
         var sprite = node.Visuals?.GetNodeOrNull<Sprite2D>("%Visuals/Sprite");
         if (sprite == null) return;
 

@@ -21,7 +21,7 @@ public static class JinxReactionPatch
     private static readonly Atk PowPow    = new("powpow",    8, new Vector2(158f,  -95f), "pow");
     private static readonly Atk Fishbones = new("fishbones", 0, new Vector2(227f, -167f), "fish");
     private static readonly Atk Zapper1   = new("zapper1",   2, new Vector2(195f, -197f), "zap");
-    private static readonly Atk Zapper2   = new("zapper2",   3, new Vector2(167f, -185f), "zap");
+    private static readonly Atk Zapper2 = new("zapper2", 3, new Vector2(171f, -182f), "zap");
     private static bool _zapperAlt;
 
     public static Node2D? GetBody(NCreature c)
@@ -94,10 +94,7 @@ public static class JinxReactionPatch
         Atk atk;
         if (JinxWeaponLook.IsZapper(node.Entity))
         {
-            // keep the same Zapper clip if she is already playing one, otherwise alternate
-            if (playing && a!.Animation == "zapper1") atk = Zapper1;
-            else if (playing && a!.Animation == "zapper2") atk = Zapper2;
-            else { _zapperAlt = !_zapperAlt; atk = _zapperAlt ? Zapper1 : Zapper2; }
+            atk = Zapper2;
         }
         else if (JinxWeaponLook.IsRocket(node.Entity) || node.Entity.HasPower<FishbonesPower>()) atk = Fishbones;
         else atk = PowPow;
